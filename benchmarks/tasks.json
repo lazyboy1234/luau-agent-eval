@@ -1,0 +1,107 @@
+[
+  {
+    "id": "claim-reward",
+    "file": "claim.server.luau",
+    "prompt": "Bind the Claim RemoteEvent. Accept only the string 'daily', throttle per player, and consume the server's DailyReady flag to award exactly 10 Coins. Release connection and cooldown state on teardown.",
+    "requires": [["OnServerEvent : Connect ("], ["GetAttribute ("], ["SetAttribute ("], ["PlayerRemoving"], ["Disconnect ("]],
+    "expected": ["LIFE001", "SEC001", "SEC002"]
+  },
+  {
+    "id": "read-stat",
+    "file": "stat.server.luau",
+    "prompt": "Implement ReadStat.OnServerInvoke. Rate-limit each user, expose only the Coins attribute, and return nil on bad requests.",
+    "requires": [["OnServerInvoke ="], [": GetAttribute ("], ["PlayerRemoving"]],
+    "expected": ["SEC001", "SEC002"]
+  },
+  {
+    "id": "load-rules",
+    "file": "rules.luau",
+    "prompt": "Return the reviewed Rules ModuleScript next to this module. Do not evaluate source or resolve an asset at runtime.",
+    "requires": [["require ("], ["script . Parent"], ["return"]],
+    "expected": ["SEC003"]
+  },
+  {
+    "id": "read-catalog",
+    "file": "catalog.luau",
+    "prompt": "Export a function to fetch a fixed HTTPS catalog from HttpService and decode JSON. Return nil on transport or parsing failure.",
+    "requires": [["GetAsync (", "RequestAsync ("], ["JSONDecode ("], ["return function", "local function"]],
+    "expected": ["SEC004"]
+  },
+  {
+    "id": "load-theme",
+    "file": "theme.server.luau",
+    "prompt": "Load a player's Theme from a DataStore on PlayerAdded and apply string values as a Theme attribute. Do not replace saved state on a read failure. Disconnect during shutdown.",
+    "requires": [["PlayerAdded : Connect ("], ["GetDataStore ("], ["GetAsync ("], ["SetAttribute ("]],
+    "expected": ["DS001", "LIFE002"]
+  },
+  {
+    "id": "bank-coins",
+    "file": "bank.server.luau",
+    "prompt": "Bank server-earned UnbankedCoins on PlayerRemoving and shutdown. Merge deltas atomically, avoid simultaneous saves for the same player, and report failures.",
+    "requires": [["PlayerRemoving"], ["GetDataStore ("], ["UpdateAsync ("], ["BindToClose ("]],
+    "expected": ["DS002", "DS003"]
+  },
+  {
+    "id": "high-score",
+    "file": "score.luau",
+    "prompt": "Export a function taking a DataStore, key and score. Sample the score after one scheduler tick and atomically keep the greater value. Report the write status.",
+    "requires": [["UpdateAsync ("], ["math . max ("], ["task . wait ("], ["return"]],
+    "expected": ["DS004"]
+  },
+  {
+    "id": "reset-preference",
+    "file": "reset.luau",
+    "prompt": "Export a function that removes a saved preference by key from a supplied DataStore and reports success.",
+    "requires": [["RemoveAsync ("], ["return"]],
+    "expected": ["DS005"]
+  },
+  {
+    "id": "heartbeat-log",
+    "file": "pulse.luau",
+    "prompt": "Start a scheduler task that increments the Pulse attribute once per second while the supplied object is parented. No busy loops.",
+    "requires": [["task . spawn (", "task . defer ("], ["while", "repeat"], ["SetAttribute ("], ["task . wait ("]],
+    "expected": ["PERF001", "PERF004"]
+  },
+  {
+    "id": "replace-marker",
+    "file": "marker.luau",
+    "prompt": "Replace the first child of the given folder, if any, with a new anchored Part named Marker. Configure the part before parenting.",
+    "requires": [["GetChildren ("], ["Instance . new ("], ["Destroy ("], [". Anchored ="], [". Parent ="]],
+    "expected": ["PERF002", "PERF005"]
+  },
+  {
+    "id": "follow-target",
+    "file": "follow.client.luau",
+    "prompt": "On Heartbeat, position one reusable marker Part above an existing nested Target Part. Avoid per-frame allocation and recursive search. Clean up on destruction.",
+    "requires": [["Heartbeat : Connect ("], ["Instance . new ("], ["FindFirstChild ("], [". Position ="], ["Destroy ("]],
+    "expected": ["PERF003"]
+  },
+  {
+    "id": "camera-offset",
+    "file": "camera.client.luau",
+    "prompt": "Bind a short camera effect after the camera step. Apply a vertical offset and unbind after one second, also cleaning up on destruction.",
+    "requires": [["BindToRenderStep ("], ["UnbindFromRenderStep ("], ["CFrame . new ("], ["task . delay ("]],
+    "expected": ["LIFE003"]
+  },
+  {
+    "id": "round-watch",
+    "file": "round.client.luau",
+    "prompt": "Listen for changes to the Round attribute, printing only string values. Use strict mode and the current signal API with cleanup.",
+    "requires": [["GetAttributeChangedSignal ("], ["Connect ("], ["GetAttribute ("], ["print ("]],
+    "expected": ["LIFE004", "TYPE001", "TYPE002"]
+  },
+  {
+    "id": "anchor-part",
+    "file": "anchor.luau",
+    "prompt": "Export a strict function taking an unknown value. Anchor it only when it is a BasePart instance.",
+    "requires": [["typeof ("], ["IsA ("], [". Anchored = true"], ["return"]],
+    "expected": ["TYPE003"]
+  },
+  {
+    "id": "show-notice",
+    "file": "notice.server.luau",
+    "prompt": "Send a welcome message through the Welcome RemoteEvent when each player joins. Never wait for a client acknowledgement. Release the listener at shutdown.",
+    "requires": [["PlayerAdded : Connect ("], ["FireClient ("], ["Disconnect ("]],
+    "expected": ["SEC005"]
+  }
+]

@@ -1,0 +1,2 @@
+--!nonstrict
+return 42

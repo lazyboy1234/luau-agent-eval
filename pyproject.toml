@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luau-agent-eval"
+version = "1.0.0"
+description = "Roblox Luau static analysis, SARIF reporting and a benchmark for code agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Cody Wong"}]
+keywords = ["roblox", "luau", "static-analysis", "sarif", "benchmark"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/lazyboy1234/luau-agent-eval"
+
+[project.scripts]
+luau-eval = "luau_agent_eval.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4.20"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["luau_agent_eval", "luau_agent_eval.benchmarks"]
+package-dir = {"luau_agent_eval.benchmarks" = "benchmarks"}
+
+[tool.setuptools.package-data]
+"luau_agent_eval.benchmarks" = ["tasks.json", "buggy/*.luau", "hardened/*.luau"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,2 @@
+--!strict
+wait(1)

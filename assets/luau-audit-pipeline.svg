@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+  <title id="title">Luau audit pipeline</title>
+  <desc id="desc">Luau files or 15 benchmark submissions enter a non-executing token and scope index. The same 22 rules feed file reports or task scores with required code checks.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#101e34"/><stop offset="1" stop-color="#090f1e"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#183445"/><stop offset="1" stop-color="#102135"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#7edcca"/>
+    </marker>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#f5f9ff}
+      .title{font-size:29px;font-weight:700;letter-spacing:-.6px}
+      .label{font-size:21px;font-weight:700}
+      .detail{font-size:16px;fill:#bbcce4}
+      .mono{font: bold 13px "SFMono-Regular",Consolas,monospace;letter-spacing:1.2px;fill:#7edcca}
+      .panel{fill:#14243a;stroke:#354760;stroke-width:1.5}
+      .signal{fill:none;stroke:#7edcca;stroke-width:2;marker-end:url(#arrow)}
+      .icon{fill:none;stroke:#7edcca;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1200" height="410" rx="20" fill="url(#bg)"/>
+  <g transform="translate(56 50) rotate(13)">
+    <path d="M-16-16H16V16H-16Z M-5-5V5H5V-5Z" fill="#7edcca" fill-rule="evenodd"/>
+  </g>
+  <text class="title" x="90" y="60">Luau audit pipeline</text>
+  <g transform="translate(899 49)">
+    <circle cx="0" cy="0" r="5" fill="#7edcca"/>
+    <text class="mono" x="15" y="5">STATIC ONLY  /  NO EXECUTION</text>
+  </g>
+  <path d="M38 92H1162" stroke="#2d415c"/>
+  <g class="signal">
+    <path d="M275 178H296Q308 178 308 190V231Q308 249 323 249H339"/>
+    <path d="M275 320H296Q308 320 308 308V267Q308 249 323 249H339"/>
+    <path d="M564 249H620"/>
+    <path d="M846 249H864Q880 249 880 231V190Q880 178 894 178H911"/>
+    <path d="M846 249H864Q880 249 880 267V308Q880 320 894 320H911"/>
+  </g>
+  <rect class="panel" x="38" y="125" width="237" height="106" rx="13"/>
+  <rect class="panel" x="38" y="267" width="237" height="106" rx="13"/>
+  <text class="mono" x="60" y="156">SCAN</text>
+  <text class="label" x="60" y="185">Source files</text>
+  <text class="detail" x="60" y="210">.luau and .lua</text>
+  <text class="mono" x="60" y="298">BENCH</text>
+  <text class="label" x="60" y="327">15 tasks</text>
+  <text class="detail" x="60" y="352">Agent or reference code</text>
+  <rect class="panel" x="346" y="125" width="218" height="248" rx="13"/>
+  <g transform="translate(373 154)" class="icon">
+    <path d="M9 2 0 12 9 22M29 2 38 12 29 22M23 0 15 24"/>
+  </g>
+  <text class="label" x="372" y="217">Index Luau</text>
+  <path d="M372 237H538" stroke="#354760"/>
+  <g class="detail">
+    <text class="detail" x="372" y="269">Tokens and lines</text>
+    <text class="detail" x="372" y="301">Local bindings</text>
+    <text class="detail" x="372" y="333">Callback scopes</text>
+  </g>
+  <rect x="627" y="125" width="219" height="248" rx="13" fill="url(#panel)" stroke="#559c9a" stroke-width="1.5"/>
+  <g class="icon" transform="translate(653 150)">
+    <path d="M15 0 29 5V14Q29 24 15 32Q1 24 1 14V5Z M9 15 14 20 22 11"/>
+  </g>
+  <text class="label" x="653" y="217">Apply 22 rules</text>
+  <path d="M653 237H820" stroke="#355364"/>
+  <text class="detail" x="653" y="265">Security · DataStore</text>
+  <text class="detail" x="653" y="297">Performance</text>
+  <text class="detail" x="653" y="329">Lifecycle · Typing</text>
+  <rect class="panel" x="918" y="125" width="244" height="106" rx="13"/>
+  <rect class="panel" x="918" y="267" width="244" height="106" rx="13"/>
+  <text class="mono" x="940" y="156">REPORT</text>
+  <text class="label" x="940" y="185">Findings and fixes</text>
+  <text class="detail" x="940" y="210">CLI · JSON · MD · SARIF</text>
+  <text class="mono" x="940" y="298">SCORE</text>
+  <text class="label" x="940" y="327">Passes out of 15</text>
+  <text class="detail" x="940" y="352">Clean + required code</text>
+</svg>
