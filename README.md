@@ -1,5 +1,7 @@
 # luau-agent-eval
 
+[![Tests on main](https://github.com/lazyboy1234/luau-agent-eval/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lazyboy1234/luau-agent-eval/actions/workflows/test.yml)
+
 Review Roblox Luau before it reaches Studio. **22 static checks** find patterns like client-supplied rewards, non-atomic inventory saves and frame callbacks that allocate every tick. **15 benchmark tasks** measure how often a code generator avoids those patterns while still attempting the requested work.
 
 Python 3.11+ · MIT · No runtime dependencies · No Luau execution or network access
@@ -8,14 +10,18 @@ Python 3.11+ · MIT · No runtime dependencies · No Luau execution or network a
 
 ## Quick start
 
-From this checkout, in a Python virtual environment:
+In a Python 3.11+ virtual environment:
 
 ```sh
+git clone https://github.com/lazyboy1234/luau-agent-eval.git
+cd luau-agent-eval
 python -m pip install .
 luau-eval scan benchmarks/buggy/claim.server.luau --fail-on never
 luau-eval scan benchmarks/hardened
 luau-eval bench
 ```
+
+The first scan reports one error and two warnings. The second finds no issues across 15 files. The benchmark runs against the hardened examples by default and prints `15/15 tasks passed (100%)`.
 
 No install needed for a local trial: substitute `python -m luau_agent_eval` for `luau-eval`.
 
